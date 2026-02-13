@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ewan ko rin eh</title>
+  <link rel="icon" href="fav.jpg" type="image/jpg">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="nameOverlay" class="overlay active">
+    <div class="popup">
+      <h2>Hi'ed?</h2>
+      <p>What’s your name?</p>
+      <input
+        type="text"
+        id="nameInput"
+        placeholder="Type here..."
+        autocomplete="off"
+      />
+
+      <button id="startBtn">Continue</button>
+    </div>
+  </div>
+
+  <main id="app">
+      <div id="step1" class="step right-card">
+        <div class="step-content">
+        <p id="greetingText"></p>
+        <p class="subtext">So if you're reading this, these flowers are for you.</p>
+        <img src="ihh.gif" class="step-image">
+        </div>
+      </div>
+
+      <div id="step2" class="step right-card">
+        <p>Tap the heart</p>
+        <button id="heartBtn">❤️</button>
+      </div>
+
+      <div id="step3" class="step right-card">
+        <p>How does this make you feel?</p>
+        <div class="choices">
+          <button class="choiceBtn"><img src="1.jpg"></button>
+          <button class="choiceBtn"><img src="2.jpg"></button>
+          <button class="choiceBtn"><img src="3.jpg"></button>
+        </div>
+      </div>
+
+      <div id="step4" class="step right-card">
+        <p>Thanks for taking a moment.</p>
+        <button id="continueBtn">Continue</button>
+      </div>
+
+      <div id="step5" class="step right-card">
+        <p id="finalMessage"></p>
+        <p class="subtext">Happy Valentine’s Day.</p>
+        <img id="last-image" src="last.gif">
+      </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

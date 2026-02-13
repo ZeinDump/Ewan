@@ -1,0 +1,335 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", system-ui, sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: linear-gradient(135deg, #fff1f5, #fef6e4);
+  background-image: url("bg.gif");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: fixed;
+  color: #333;
+  overflow: hidden;
+}
+
+.overlay {
+  position: fixed;
+  top: 50%;
+  right: 200px;
+  transform: translateY(-50%);
+  width: 400px;
+  min-height: 300px;
+  background: rgba(255, 240, 245, 0.95);
+  border-radius: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  z-index: 1000;
+  border: none;
+  -webkit-transition: opacity 0.4s ease;
+  -moz-transition: opacity 0.4s ease;
+  -ms-transition: opacity 0.4s ease;
+  -o-transition: opacity 0.4s ease;
+}
+
+
+.overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(-50%) scale(1.05);
+}
+
+
+.popup {
+  background: #ffffff;
+  padding: 2.5rem;
+  border-radius: 16px;
+  text-align: center;
+  border: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  animation: popIn 0.6s ease;
+  -webkit-border-radius: 16px;
+  -moz-border-radius: 16px;
+  -ms-border-radius: 16px;
+  -o-border-radius: 16px;
+}
+
+.popup h2 {
+  margin-bottom: 0.5rem;
+}
+
+.popup p {
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+  color: #666;
+}
+
+.popup input {
+  width: 100%;
+  padding: 0.7rem;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+
+.popup button {
+  width: 100%;
+  padding: 0.7rem;
+  border: none;
+  border-radius: 8px;
+  background: #f472b6;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+main {
+  position: fixed;
+  top: 50%;
+  right: 200px;
+  transform: translateY(-50%);
+  width: 400px;
+}
+
+.overlay.active,
+main {
+  transform: translateY(-50%) scale(1.05);
+  transform-origin: right center;
+}
+
+main.scaled {
+  transform: translateY(-50%) scale(1.05);
+}
+
+.step {
+  display: none;
+  width: 400px;
+  padding: 20px;
+  border: none;
+  border-radius: 12px;
+  background: #ffe4e6;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  text-align: center;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.6s ease;
+}
+
+.step.active {
+  display: flex;
+}
+
+.step-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.step p {
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+}
+
+.subtext {
+  font-size: 0.95rem;
+  color: #777;
+}
+
+.step-image {
+  width: 100%;
+  max-height: 200px;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.last-image {
+  width: 100%;
+  max-height: 200px;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+#heartBtn {
+  font-size: 3rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  animation: heartbeat 1.5s infinite;
+}
+
+.choices {
+  display: flex;
+  gap: 1rem;
+}
+
+.choiceBtn {
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  border-radius: 12px;
+  overflow: hidden;
+  width: 80px;
+  height: 80px;
+  transition: transform 0.2s ease;
+}
+
+.choiceBtn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.2s ease;
+}
+
+.choiceBtn:hover {
+  transform: scale(1.1);
+}
+
+
+#continueBtn {
+  padding: 0.7rem 1.5rem;
+  border-radius: 12px;
+  border: none;
+  background: #f472b6;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+/* ================= RESPONSIVE FIXES ================= */
+
+/* Make widths flexible */
+.overlay,
+main,
+.step {
+  width: 100%;
+  max-width: 400px;
+}
+
+/* Prevent content cut-off on mobile */
+@media (max-width: 768px) {
+  body {
+    overflow: auto;
+  }
+
+  /* Overlay centered */
+  .overlay {
+    right: 50%;
+    transform: translate(50%, -50%);
+    padding: 1rem;
+  }
+
+  .overlay.active {
+    transform: translate(50%, -50%) scale(1);
+  }
+
+  /* Main app centered */
+  main {
+    right: 50%;
+    transform: translate(50%, -50%);
+    padding: 1rem;
+  }
+
+  /* Steps take full width */
+  .step {
+    width: 100%;
+    padding: 16px;
+  }
+
+  /* Text scaling */
+  .step p {
+    font-size: 1.1rem;
+  }
+
+  .subtext {
+    font-size: 0.85rem;
+  }
+
+  /* Images scale nicely */
+  .step-image,
+  #last-image {
+    max-height: 160px;
+  }
+
+  /* Choices stack better */
+  .choices {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .choiceBtn {
+    width: 70px;
+    height: 70px;
+  }
+
+  /* Popup spacing */
+  .popup {
+    padding: 1.5rem;
+  }
+}
+
+/* Extra small phones */
+@media (max-width: 420px) {
+  .step p {
+    font-size: 1rem;
+  }
+
+  .popup h2 {
+    font-size: 1.2rem;
+  }
+
+  .popup p {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    background-attachment: scroll;
+    background-size: cover;
+    background-position: center top;
+  }
+}
